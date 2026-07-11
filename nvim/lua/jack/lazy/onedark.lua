@@ -1,4 +1,4 @@
 return {
-	'navarasu/onedark.nvim',
-	name='onedark'
+  'navarasu/onedark.nvim',
+  name='onedark'
 }

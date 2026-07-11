@@ -19,23 +19,23 @@ local function nvim_tree_attach_func(bufnr)
 end
 
 require("nvim-tree").setup({
-	on_attach = nvim_tree_attach_func,
-	update_focused_file = {
-		enable = true,
-	},
-	renderer = {
-		icons = {
-			web_devicons = {
-				file = {enable = false}
-			},
-		git_placement = "after"
-		},
-	},
-	actions = {
-		open_file = {
-			quit_on_open = true
-		}
-	}
+  on_attach = nvim_tree_attach_func,
+  update_focused_file = {
+    enable = true,
+  },
+  renderer = {
+    icons = {
+      web_devicons = {
+        file = { enable = false },
+      },
+      git_placement = "after",
+    },
+  },
+  actions = {
+    open_file = {
+      quit_on_open = true,
+    },
+  },
 })
 
 vim.api.nvim_set_keymap('n', '<leader>e',     ":NvimTreeToggle<cr>", {silent = true, noremap = true}) 
@@ -43,17 +43,17 @@ vim.api.nvim_set_keymap('n', '<leader>e',     ":NvimTreeToggle<cr>", {silent = t
 
 -- ********** lualine ********** 
 require('lualine').setup{
-	options = {
-		disabled_filetypes = { 'NvimTree' }
-	},
-	sections = {
-	    lualine_a = {'mode'},
-	    lualine_b = {'branch'},
-	    lualine_c = {'filename'},
-	    lualine_x = {'filetype'},
-	    lualine_y = {},
-	    lualine_z = {'location'}
-	}
+  options = {
+    disabled_filetypes = { 'NvimTree' }
+  },
+  sections = {
+      lualine_a = {'mode'},
+      lualine_b = {'branch'},
+      lualine_c = {'filename'},
+      lualine_x = {'filetype'},
+      lualine_y = {},
+      lualine_z = {'location'}
+  }
 }
 
 
