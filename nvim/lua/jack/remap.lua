@@ -8,10 +8,12 @@ vim.keymap.set('i', 'jk', "<esc>")
 
 -- ********** telescope ********** 
 local builtin = require('telescope.builtin')
-vim.keymap.set('n', '<leader>fg', builtin.git_files, { desc = 'Telescope files under git' })
-vim.keymap.set('n', '<leader>fd', builtin.find_files, { desc = 'Telescope find files' })
-vim.keymap.set('n', '<leader>ff', builtin.live_grep, { desc = 'Telescope live grep' })
-vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
+vim.keymap.set('n', '<leader>fr', builtin.git_files, { desc = 'Telescope files under git (find repo)' })
+vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Telescope find files (find file)' })
+vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live grep (find grep)' })
+vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers (find buffers)' })
+vim.keymap.set('n', '<leader>fj', builtin.jumplist, { desc = 'Telescope jumplist (find jumps)' })
+vim.keymap.set('n', '<leader>fc', builtin.current_buffer_fuzzy_find, { desc = 'Telescope current buffer (find buffer)' })
 
 
 function _G.set_terminal_keymaps()
