@@ -14,10 +14,6 @@ vim.keymap.set('n', '<leader>ff', builtin.live_grep, { desc = 'Telescope live gr
 vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
 
 
--- ********** toggleterm ********** 
-vim.api.nvim_set_keymap('n', '<leader>t',     ":ToggleTerm direction=float<cr>", {silent = true, noremap = true}) 
-vim.api.nvim_set_keymap('n', '<leader>bt',     ":ToggleTerm direction=horizontal<cr>", {silent = true, noremap = true}) 
-
 function _G.set_terminal_keymaps()
   local opts = {buffer = 0}
   vim.keymap.set('t', '<esc>', [[<C-\><C-n>]], opts)
