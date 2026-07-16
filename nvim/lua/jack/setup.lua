@@ -38,7 +38,7 @@ require("nvim-tree").setup({
   },
 })
 
-vim.api.nvim_set_keymap('n', '<leader>e',     ":NvimTreeToggle<cr>", {silent = true, noremap = true}) 
+vim.api.nvim_set_keymap('n', '<leader>e',     ":NvimTreeToggle<cr>", {silent = true, noremap = true})
 
 
 -- ********** onedark **********
@@ -59,7 +59,6 @@ require('onedark').load()
 require('lualine').setup{
   options = {
     theme = require('jack.lualine_theme'),
-    disabled_filetypes = { 'NvimTree' }
   },
   sections = {
       lualine_a = {'mode'},
@@ -68,5 +67,11 @@ require('lualine').setup{
       lualine_x = {'filetype'},
       lualine_y = {},
       lualine_z = {'location'}
-  }
+  },
+  extensions = {
+    {
+      sections = {},
+      filetypes = { 'NvimTree' },
+    },
+  },
 }
