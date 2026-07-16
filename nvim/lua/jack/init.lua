@@ -2,6 +2,7 @@ vim.g.mapleader = " " -- Set leader key before Lazy
 vim.opt.termguicolors = true
 vim.opt.scrolloff = 2
 vim.opt.tabstop = 2
+vim.opt.shiftwidth = 2
 vim.opt.smarttab = true
 
 -- Required by nvim-tree

@@ -8,15 +8,13 @@ vim.keymap.set('i', 'jk', "<esc>")
 
 -- ********** telescope ********** 
 local builtin = require('telescope.builtin')
-vim.keymap.set('n', '<leader>fg', builtin.git_files, { desc = 'Telescope files under git' })
-vim.keymap.set('n', '<leader>fd', builtin.find_files, { desc = 'Telescope find files' })
-vim.keymap.set('n', '<leader>ff', builtin.live_grep, { desc = 'Telescope live grep' })
-vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
+vim.keymap.set('n', '<leader>fr', builtin.git_files, { desc = 'Telescope files under git (find repo)' })
+vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Telescope find files (find file)' })
+vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live grep (find grep)' })
+vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers (find buffers)' })
+vim.keymap.set('n', '<leader>fj', builtin.jumplist, { desc = 'Telescope jumplist (find jumps)' })
+vim.keymap.set('n', '<leader>fc', builtin.current_buffer_fuzzy_find, { desc = 'Telescope current buffer (find buffer)' })
 
-
--- ********** toggleterm ********** 
-vim.api.nvim_set_keymap('n', '<leader>t',     ":ToggleTerm direction=float<cr>", {silent = true, noremap = true}) 
-vim.api.nvim_set_keymap('n', '<leader>bt',     ":ToggleTerm direction=horizontal<cr>", {silent = true, noremap = true}) 
 
 function _G.set_terminal_keymaps()
   local opts = {buffer = 0}
@@ -60,19 +58,19 @@ require('gitsigns').setup{
     end)
 
     -- Actions
-    map('n', '<leader>hs', gitsigns.stage_hunk)
-    map('n', '<leader>hr', gitsigns.reset_hunk)
-    map('v', '<leader>hs', function() gitsigns.stage_hunk {vim.fn.line('.'), vim.fn.line('v')} end)
-    map('v', '<leader>hr', function() gitsigns.reset_hunk {vim.fn.line('.'), vim.fn.line('v')} end)
-    map('n', '<leader>hS', gitsigns.stage_buffer)
+    map('n', '<leader>gs', gitsigns.stage_hunk)
+    map('n', '<leader>gr', gitsigns.reset_hunk)
+    map('v', '<leader>gs', function() gitsigns.stage_hunk {vim.fn.line('.'), vim.fn.line('v')} end)
+    map('v', '<leader>gr', function() gitsigns.reset_hunk {vim.fn.line('.'), vim.fn.line('v')} end)
+    --map('n', '<leader>hS', gitsigns.stage_buffer)
     --map('n', '<leader>hu', gitsigns.undo_stage_hunk)
     --map('n', '<leader>hR', gitsigns.reset_buffer)
-    map('n', '<leader>hp', gitsigns.preview_hunk)
-    map('n', '<leader>hb', function() gitsigns.blame_line{full=false} end)
-    map('n', '<leader>hd', gitsigns.diffthis)
+    map('n', '<leader>gp', gitsigns.preview_hunk)
+    map('n', '<leader>gbb', function() gitsigns.blame_line{full=false} end)
+    map('n', '<leader>gd', gitsigns.diffthis)
     --map('n', '<leader>hD', function() gitsigns.diffthis('~') end)
-    map('n', '<leader>tb', gitsigns.toggle_current_line_blame)
-    map('n', '<leader>td', gitsigns.toggle_deleted)
+    map('n', '<leader>gb', gitsigns.toggle_current_line_blame)
+    map('n', '<leader>go', gitsigns.toggle_deleted)
 
     -- Text object
     map({'o', 'x'}, 'ih', ':<C-U>Gitsigns select_hunk<CR>')

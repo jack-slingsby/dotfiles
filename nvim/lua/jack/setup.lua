@@ -19,46 +19,59 @@ local function nvim_tree_attach_func(bufnr)
 end
 
 require("nvim-tree").setup({
-	on_attach = nvim_tree_attach_func,
-	update_focused_file = {
-		enable = true,
-	},
-	renderer = {
-		icons = {
-			web_devicons = {
-				file = {enable = false}
-			},
-		git_placement = "after"
-		},
-	},
-	actions = {
-		open_file = {
-			quit_on_open = true
-		}
-	}
+  on_attach = nvim_tree_attach_func,
+  update_focused_file = {
+    enable = true,
+  },
+  renderer = {
+    icons = {
+      web_devicons = {
+        file = { enable = false },
+      },
+      git_placement = "after",
+    },
+  },
+  actions = {
+    open_file = {
+      quit_on_open = true,
+    },
+  },
 })
 
-vim.api.nvim_set_keymap('n', '<leader>e',     ":NvimTreeToggle<cr>", {silent = true, noremap = true}) 
+vim.api.nvim_set_keymap('n', '<leader>e',     ":NvimTreeToggle<cr>", {silent = true, noremap = true})
 
 
--- ********** lualine ********** 
-require('lualine').setup{
-	options = {
-		disabled_filetypes = { 'NvimTree' }
-	},
-	sections = {
-	    lualine_a = {'mode'},
-	    lualine_b = {'branch'},
-	    lualine_c = {'filename'},
-	    lualine_x = {'filetype'},
-	    lualine_y = {},
-	    lualine_z = {'location'}
-	}
-}
-
-
--- ********** onedark ********** 
+-- ********** onedark **********
+-- Must run before lualine's setup, since we read the colours for our custom lualine theme
 require('onedark').setup {
-    style = 'warmer'
+    style = 'warmer',
+    transparent = true,
+		-- Leave the status line empty so it can be transparent
+    highlights = {
+        StatusLine = { bg = 'NONE' },
+        StatusLineNC = { bg = 'NONE' },
+    },
 }
 require('onedark').load()
+
+
+-- ********** lualine **********
+require('lualine').setup{
+  options = {
+    theme = require('jack.lualine_theme'),
+  },
+  sections = {
+      lualine_a = {'mode'},
+      lualine_b = {'branch'},
+      lualine_c = {'filename'},
+      lualine_x = {'filetype'},
+      lualine_y = {},
+      lualine_z = {'location'}
+  },
+  extensions = {
+    {
+      sections = {},
+      filetypes = { 'NvimTree' },
+    },
+  },
+}
