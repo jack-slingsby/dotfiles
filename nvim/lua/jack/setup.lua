@@ -41,9 +41,24 @@ require("nvim-tree").setup({
 vim.api.nvim_set_keymap('n', '<leader>e',     ":NvimTreeToggle<cr>", {silent = true, noremap = true}) 
 
 
--- ********** lualine ********** 
+-- ********** onedark **********
+-- Must run before lualine's setup, since we read the colours for our custom lualine theme
+require('onedark').setup {
+    style = 'warmer',
+    transparent = true,
+		-- Leave the status line empty so it can be transparent
+    highlights = {
+        StatusLine = { bg = 'NONE' },
+        StatusLineNC = { bg = 'NONE' },
+    },
+}
+require('onedark').load()
+
+
+-- ********** lualine **********
 require('lualine').setup{
   options = {
+    theme = require('jack.lualine_theme'),
     disabled_filetypes = { 'NvimTree' }
   },
   sections = {
@@ -55,11 +70,3 @@ require('lualine').setup{
       lualine_z = {'location'}
   }
 }
-
-
--- ********** onedark ********** 
-require('onedark').setup {
-    style = 'warmer',
-    transparent = true,
-}
-require('onedark').load()

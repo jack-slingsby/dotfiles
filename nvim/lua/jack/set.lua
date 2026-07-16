@@ -12,4 +12,4 @@ vim.keymap.set('n', '<leader>ws', function()
   vim.opt.list = not vim.opt.list:get()
 end, { desc = 'Toggle whitespace characters' })
 
---vim.o.cmdheight=0
+vim.o.cmdheight=0
