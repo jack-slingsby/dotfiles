@@ -13,3 +13,15 @@ vim.keymap.set('n', '<leader>ws', function()
 end, { desc = 'Toggle whitespace characters' })
 
 vim.o.cmdheight=0
+
+-- Auto Reload Files
+vim.o.autoread = true
+
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
+  pattern = "*",
+  callback = function()
+    if vim.fn.mode() ~= "c" then
+      vim.cmd("checktime")
+    end
+  end,
+})

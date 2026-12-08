@@ -5,6 +5,12 @@ vim.api.nvim_set_keymap('n', '<c-h>',     ":wincmd h<cr>", {silent = true, norem
 vim.api.nvim_set_keymap('n', '<c-l>',     ":wincmd l<cr>", {silent = true, noremap = true})
 vim.keymap.set('i', 'jk', "<esc>")
 
+-- Copy filepath to clipboard
+vim.keymap.set('n', '<leader>p', function()
+  local path = vim.fn.expand('%:p')
+  vim.fn.setreg('+', path)
+  print(path)
+end, { desc = 'Show and copy full file path' })
 
 -- ********** telescope ********** 
 local builtin = require('telescope.builtin')
@@ -81,7 +87,7 @@ require('gitsigns').setup{
 -- ******** harpoon ********
 local harpoon = require("harpoon")
 harpoon:setup()
-vim.keymap.set("n", "<leader>a", function() harpoon:list():add() end)
+vim.keymap.set("n", "<leader>qa", function() harpoon:list():add() end)
 vim.keymap.set("n", "<leader>qw", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end)
 
 vim.keymap.set("n", "<leader>qq", function() harpoon:list():select(1) end)
@@ -90,5 +96,5 @@ vim.keymap.set("n", "<leader>q3", function() harpoon:list():select(3) end)
 vim.keymap.set("n", "<leader>q4", function() harpoon:list():select(4) end)
 
 -- Toggle previous & next buffers stored within Harpoon list
-vim.keymap.set("n", "<leader>s", function() harpoon:list():prev() end)
-vim.keymap.set("n", "<leader>d", function() harpoon:list():next() end)
+vim.keymap.set("n", "<leader>qs", function() harpoon:list():prev() end)
+vim.keymap.set("n", "<leader>qd", function() harpoon:list():next() end)
