@@ -1,0 +1,19 @@
+# --- Display ---
+settings set use-color true
+settings set show-autosuggestion true              # fish-style suggestions (LLDB 13+)
+settings set stop-line-count-before 5               # source lines shown around a stop
+settings set stop-line-count-after 5
+settings set stop-disassembly-display no-debuginfo  # disassemble only when there's no source
+settings set target.x86-disassembly-flavor intel    # Intel instead of AT&T syntax
+
+# --- Stepping ---
+# Don't step into std library internals
+settings set target.process.thread.step-avoid-regexp ^(std::|boost::)
+settings set target.inline-breakpoint-strategy always  # breakpoints in headers/inlined code work
+
+# --- Paths ---
+# Allow per-project .lldbinit in the current directory
+settings set target.load-cwd-lldbinit true
+
+# --- Scripts ---
+command script import ~/.lldb/rbt.py
