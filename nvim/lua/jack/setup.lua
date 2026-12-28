@@ -12,10 +12,10 @@ local function nvim_tree_attach_func(bufnr)
   end
 
   -- default mappings
-  api.config.mappings.default_on_attach(bufnr)
+  api.map.on_attach.default(bufnr)
 
   -- keymap when buffer is active
-  vim.keymap.set('n', '<leader>h',     api.tree.toggle_help,  opts('Help'))
+  vim.keymap.set('n', '<leader>?',     api.tree.toggle_help,  opts('Help'))
 end
 
 require("nvim-tree").setup({
@@ -38,7 +38,7 @@ require("nvim-tree").setup({
   },
 })
 
-vim.api.nvim_set_keymap('n', '<leader>e',     ":NvimTreeToggle<cr>", {silent = true, noremap = true})
+vim.keymap.set('n', '<leader>e', '<Cmd>NvimTreeToggle<CR>', { desc = 'Toggle file tree' })
 
 
 -- ********** onedark **********
