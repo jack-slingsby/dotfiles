@@ -21,6 +21,7 @@ vim.keymap.set('n', '<leader>fb', telescope_builtins.buffers, { desc = 'Telescop
 vim.keymap.set('n', '<leader>fj', telescope_builtins.jumplist, { desc = 'Telescope jumplist (find jumps)' })
 vim.keymap.set('n', '<leader>fc', telescope_builtins.current_buffer_fuzzy_find, { desc = 'Telescope current buffer (find buffer)' })
 
+vim.keymap.set('n', '<leader>gs', telescope_builtins.git_status, { desc = 'Git Status (git status)' })
 
 function _G.set_terminal_keymaps()
   local opts = {buffer = 0}
@@ -46,32 +47,15 @@ require('gitsigns').setup{
       vim.keymap.set(mode, l, r, opts)
     end
 
-    -- Navigation
-    map('n', '[c', function()
-      if vim.wo.diff then
-        vim.cmd.normal({'[c', bang = true})
-      else
-        gitsigns.nav_hunk('next')
-      end
-    end)
-
-    map('n', ']c', function()
-      if vim.wo.diff then
-        vim.cmd.normal({']c', bang = true})
-      else
-        gitsigns.nav_hunk('prev')
-      end
-    end)
-
     -- Actions
-    map('n', '<leader>gs', gitsigns.stage_hunk)
+    --map('n', '<leader>gs', gitsigns.stage_hunk)
     map('n', '<leader>gr', gitsigns.reset_hunk)
-    map('v', '<leader>gs', function() gitsigns.stage_hunk {vim.fn.line('.'), vim.fn.line('v')} end)
+    --map('v', '<leader>gs', function() gitsigns.stage_hunk {vim.fn.line('.'), vim.fn.line('v')} end)
     map('v', '<leader>gr', function() gitsigns.reset_hunk {vim.fn.line('.'), vim.fn.line('v')} end)
     map('n', '<leader>gp', gitsigns.preview_hunk_inline)
-    map('n', '<leader>gbb', function() gitsigns.blame_line{full=false} end)
+    map('n', '<leader>gb', function() gitsigns.blame_line{full=false} end)
     map('n', '<leader>gd', gitsigns.diffthis)
-    map('n', '<leader>gb', gitsigns.toggle_current_line_blame)
+    map('n', '<leader>gt', gitsigns.toggle_current_line_blame)
   end
 }
 
