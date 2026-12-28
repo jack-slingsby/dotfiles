@@ -59,13 +59,14 @@ require('onedark').load()
 require('lualine').setup{
   options = {
     theme = require('jack.lualine_theme'),
+    refresh = { statusline = 100 }
   },
   sections = {
       lualine_a = {'mode'},
       lualine_b = {'branch'},
       lualine_c = {'filename'},
       lualine_x = {'filetype'},
-      lualine_y = {},
+      lualine_y = {'lsp_status'},
       lualine_z = {'location'}
   },
   extensions = {
