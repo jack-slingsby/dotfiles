@@ -13,13 +13,13 @@ vim.keymap.set('n', '<leader>p', function()
 end, { desc = 'Show and copy full file path' })
 
 -- ********** telescope ********** 
-local builtin = require('telescope.builtin')
-vim.keymap.set('n', '<leader>fr', builtin.git_files, { desc = 'Telescope files under git (find repo)' })
-vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Telescope find files (find file)' })
-vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live grep (find grep)' })
-vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers (find buffers)' })
-vim.keymap.set('n', '<leader>fj', builtin.jumplist, { desc = 'Telescope jumplist (find jumps)' })
-vim.keymap.set('n', '<leader>fc', builtin.current_buffer_fuzzy_find, { desc = 'Telescope current buffer (find buffer)' })
+local telescope_builtins = require('telescope.builtin')
+vim.keymap.set('n', '<leader>fr', telescope_builtins.git_files, { desc = 'Telescope files under git (find repo)' })
+vim.keymap.set('n', '<leader>ff', telescope_builtins.find_files, { desc = 'Telescope find files (find file)' })
+vim.keymap.set('n', '<leader>fg', telescope_builtins.live_grep, { desc = 'Telescope live grep (find grep)' })
+vim.keymap.set('n', '<leader>fb', telescope_builtins.buffers, { desc = 'Telescope buffers (find buffers)' })
+vim.keymap.set('n', '<leader>fj', telescope_builtins.jumplist, { desc = 'Telescope jumplist (find jumps)' })
+vim.keymap.set('n', '<leader>fc', telescope_builtins.current_buffer_fuzzy_find, { desc = 'Telescope current buffer (find buffer)' })
 
 
 function _G.set_terminal_keymaps()
@@ -68,14 +68,10 @@ require('gitsigns').setup{
     map('n', '<leader>gr', gitsigns.reset_hunk)
     map('v', '<leader>gs', function() gitsigns.stage_hunk {vim.fn.line('.'), vim.fn.line('v')} end)
     map('v', '<leader>gr', function() gitsigns.reset_hunk {vim.fn.line('.'), vim.fn.line('v')} end)
-    map('n', '<leader>gp', gitsigns.preview_hunk)
+    map('n', '<leader>gp', gitsigns.preview_hunk_inline)
     map('n', '<leader>gbb', function() gitsigns.blame_line{full=false} end)
     map('n', '<leader>gd', gitsigns.diffthis)
     map('n', '<leader>gb', gitsigns.toggle_current_line_blame)
-    map('n', '<leader>go', gitsigns.toggle_deleted)
-
-    -- Text object
-    map({'o', 'x'}, 'ih', ':<C-U>Gitsigns select_hunk<CR>')
   end
 }
 
