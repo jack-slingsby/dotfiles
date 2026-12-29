@@ -1,3 +1,5 @@
+require("jack.checks") -- First, so it still warns if something below fails
+
 vim.g.mapleader = " " -- Set leader key before Lazy
 vim.opt.termguicolors = true
 vim.opt.scrolloff = 2
