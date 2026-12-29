@@ -1,40 +1,26 @@
 return {
-  "nvim-treesitter/nvim-treesitter",
-  build = ":TSUpdate",
+  'nvim-treesitter/nvim-treesitter',
+  branch = 'main',
+  lazy = false, -- lazy-loading isn't supported
+  build = ':TSUpdate',
   config = function()
-    -- Some parsers (or highlight queries) fail to attach even when installed
-    -- (e.g. toml). Without this, that error is thrown uncaught and telescope's
-    -- preview never falls back to regex highlighting.
-    local ts_start = vim.treesitter.start
-    vim.treesitter.start = function(bufnr, lang, ...)
-      local ok, result = pcall(ts_start, bufnr, lang, ...)
-      if ok then
-        return result
-      end
-      vim.notify_once(
-        ("treesitter: failed to start highlighter for %q (%s)"):format(lang or "?", result),
-        vim.log.levels.WARN
-      )
-      return false
+    -- Building parsers needs the tree-sitter CLI (brew install tree-sitter-cli).
+    -- Without it, only the parsers bundled with Neovim are available.
+    if vim.fn.executable('tree-sitter') == 1 then
+      require('nvim-treesitter').install({
+        'c', 'cpp', 'lua', 'vim', 'vimdoc', 'javascript', 'html',
+        'python', 'typescript', 'tsx', 'rust', 'dockerfile', 'toml', 'mlir', 'tablegen',
+      })
     end
 
-    local configs = require("nvim-treesitter.configs")
-
-    configs.setup({
-      ensure_installed = {
-        "c", "cpp", "lua", "vim", "vimdoc", "javascript", "html", "python", "typescript", "rust", "dockerfile", "toml",
-      },
-      sync_install = false,
-      highlight = {
-        enable = true,
-        disable = function(lang, buf)
-          local max_filesize = 300 * 1024 -- 300 KB
-          local ok, stats = pcall(vim.loop.fs_stat, vim.api.nvim_buf_get_name(buf))
-          if ok and stats and stats.size > max_filesize then
-            return true
-          end
-        end,
-      },
+    vim.api.nvim_create_autocmd('FileType', {
+      group = vim.api.nvim_create_augroup('TreesitterStart', { clear = true }),
+      callback = function(ev)
+        local stat = vim.uv.fs_stat(vim.api.nvim_buf_get_name(ev.buf))
+        if stat and stat.size > 300 * 1024 then return end
+        -- Without a working parser, regex highlighting stays on
+        pcall(vim.treesitter.start, ev.buf)
+      end,
     })
   end,
 }

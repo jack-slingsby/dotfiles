@@ -1,10 +1,11 @@
 -- ******** Servers ********
 -- Each server is used if `bin` is on the PATH. Otherwise Mason installs the
 -- `mason` package, or the server is skipped if it doesn't have one.
+-- `needs` is a tool Mason needs to install it, `requires` one it can't run without.
 -- Names and default configs come from nvim-lspconfig's lsp/ directory.
 local servers = {
   clangd = { bin = 'clangd', mason = 'clangd' },
-  rust_analyzer = { bin = 'rust-analyzer', mason = 'rust-analyzer' },
+  rust_analyzer = { bin = 'rust-analyzer', mason = 'rust-analyzer', requires = 'rustc' },
   pyright = { bin = 'pyright-langserver', mason = 'pyright', needs = 'npm' },
   lua_ls = { bin = 'lua-language-server', mason = 'lua-language-server' },
   ts_ls = { bin = 'typescript-language-server', mason = 'typescript-language-server', needs = 'npm' },
@@ -64,11 +65,17 @@ local function mason_install(name, package_name)
   end))
 end
 
+local function available(tool)
+  return not tool or vim.fn.executable(tool) == 1
+end
+
 for name, server in pairs(servers) do
-  if vim.fn.executable(server.bin) == 1 then
-    vim.lsp.enable(name)
-  elseif server.mason and (not server.needs or vim.fn.executable(server.needs) == 1) then
-    mason_install(name, server.mason)
+  if available(server.requires) then
+    if available(server.bin) then
+      vim.lsp.enable(name)
+    elseif server.mason and available(server.needs) then
+      mason_install(name, server.mason)
+    end
   end
 end
 
