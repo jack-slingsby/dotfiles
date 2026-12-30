@@ -14,4 +14,4 @@ def rbt(debugger, command, exe_ctx, result, internal_dict):
         result.AppendMessage(marker + str(thread.GetFrameAtIndex(i)))
 
 def __lldb_init_module(debugger, internal_dict):
-    debugger.HandleCommand("command script add -f rbt.rbt rbt")
+    debugger.HandleCommand("command script add --overwrite -f rbt.rbt rbt")
